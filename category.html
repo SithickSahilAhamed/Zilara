@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZILARA - Elegant & Comfortable Wear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gold-text {
+            color: #d4af37;
+        }
+
+        .gold-bg {
+            background-color: #d4af37;
+        }
+
+        .gold-border {
+            border-color: #d4af37;
+        }
+
+        .hover\:gold-text:hover {
+            color: #d4af37;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b gold-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
+            <a href="index.html">
+                <div class="flex items-center space-x-3">
+                    <img src="./images/logo.png" alt="ZILARA Logo" class="h-10 md:h-12" />
+                    <h1 class="text-xl md:text-2xl font-bold gold-text">ZILARA</h1>
+                </div>
+            </a>
+
+            <!-- Desktop links -->
+            <ul class="hidden md:flex space-x-8 text-lg items-center">
+                <li><a href="product.html" class="hover:gold-text">Zipless Maxi</a></li>
+                <li><a href="rayon.html" class="hover:gold-text">Rayon</a></li>
+                <li><a href="cotton.html" class="hover:gold-text">Khadi Cotton</a></li>
+                <li><a href="wishlist.html" class="hover:gold-text">Wishlist</a></li>
+                <li><a href="contactus.html" class="hover:gold-text">Contact Us</a></li>
+            </ul>
+
+            <!-- Right side icons -->
+            <div class="flex items-center space-x-4">
+                <a href="cart.html" class="relative">
+                    🛒
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 gold-bg text-black text-xs px-2 rounded-full">0</span>
+                </a>
+
+                <!-- Mobile: hamburger -->
+                <button id="mobileMenuBtn" aria-label="Open menu" class="md:hidden p-2 rounded-md hover:bg-gray-100">
+                    <svg width="24" height="24" fill="currentColor" class="text-gray-800">
+                        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side Navbar (right off-canvas) -->
+    <div id="sideMenu"
+        class="fixed inset-y-0 right-0 w-64 bg-white border-l gold-border transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+        <div class="flex justify-between items-center px-4 py-4 border-b gold-border">
+            <h2 class="text-xl font-bold gold-text">Quick Links</h2>
+            <button id="closeMenuBtn" class="p-2 hover:bg-gray-100 rounded">
+                ✖
+            </button>
+        </div>
+        <div class="px-4 py-6 space-y-4">
+            <a href="product.html" class="block py-2 px-2 rounded hover:bg-gray-50">Zipless Maxi</a>
+            <a href="rayon.html" class="block py-2 px-2 rounded hover:bg-gray-50">Rayon</a>
+            <a href="cotton.html" class="block py-2 px-2 rounded hover:bg-gray-50">Khadi Cotton</a>
+            <a href="wishlist.html" class="block py-2 px-2 rounded hover:bg-gray-50">Wishlist</a>
+            <a href="contactus.html" class="block py-2 px-2 rounded hover:bg-gray-50">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay"
+        class="fixed inset-0 bg-black bg-opacity-40 hidden transition-opacity duration-300 ease-in-out z-40"></div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const sideMenu = document.getElementById("sideMenu");
+        const closeMenuBtn = document.getElementById("closeMenuBtn");
+        const overlay = document.getElementById("overlay");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            sideMenu.classList.remove("translate-x-full");
+            overlay.classList.remove("hidden");
+        });
+
+        closeMenuBtn.addEventListener("click", () => {
+            sideMenu.classList.add("translate-x-full");
+            overlay.classList.add("hidden");
+        });
+
+        overlay.addEventListener("click", () => {
+            sideMenu.classList.add("translate-x-full");
+            overlay.classList.add("hidden");
+        });
+    </script>
+
+</body>
+
+
+</html>
+<html>
+
+  <!-- Product Section -->
+  <section class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
+
+    <!-- Image Gallery: main image above thumbnails (thumbnails scroll horizontally) -->
+    <div class="flex flex-col gap-4">
+      <div class="w-full flex items-center justify-center bg-white rounded-lg p-4 shadow-sm">
+        <img id="mainImage" src="" class="rounded-lg shadow-lg w-full h-72 md:h-[500px] object-contain max-w-full" />
+      </div>
+
+      <div id="thumbnailContainer"
+        class="flex gap-3 overflow-x-auto hide-scrollbar py-2 md:py-3 items-center bg-white rounded-lg p-2">
+        <!-- JS will append thumbnails (horizontal, scrollable) -->
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div>
+      <h2 id="productName" class="text-3xl font-bold gold-text mb-4"></h2>
+      <p id="productPrice" class="text-xl mb-6 gold-text"></p>
+
+      <div class="mb-4">
+        <label for="size" class="block mb-2 text-gray-700">Size:</label>
+        <select id="size" class="w-full p-3 rounded-lg bg-white border text-gray-900 mb-4">
+          <option value="" disabled selected>Select Size</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <label for="color" class="block mb-2 text-gray-700">Color:</label>
+        <select id="color" class="w-full p-3 rounded-lg bg-white border text-gray-900 mb-4">
+          <option value="" disabled selected>Select Color</option>
+        </select>
+      </div>
+      <!-- Quantity -->
+      <label class="block mb-2 text-gray-700">Quantity:</label>
+      <input id="quantity" type="number" min="1" value="1"
+        class="w-24 p-3 rounded-lg bg-white border text-gray-900 mb-6">
+
+      <!-- Buttons -->
+      <div class="flex space-x-4">
+        <button onclick="addToCart()"
+          class="gold-bg text-black px-6 py-3 rounded-lg font-semibold hover:bg-black hover:text-white hover:border gold-border border transition">
+          Add to Cart
+        </button>
+        <button onclick="addToWishlist()"
+          class="px-6 py-3 rounded-lg font-semibold border gold-border hover:gold-bg hover:text-black transition">
+          ❤️ Wishlist
+        </button>
+      </div>
+
+      <!-- Description -->
+      <div class="mt-8">
+        <h3 class="text-xl font-bold mb-3 gold-text">Description</h3>
+        <p id="productDescription" class="text-gray-700 leading-relaxed"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t gold-border py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <h2 class="text-2xl font-bold gold-text mb-3">ZILARA</h2>
+        <p class="text-sm text-gray-700 leading-relaxed">
+          Elegant & Comfortable Wear for Every Mom-to-Be.<br>
+          Celebrate You, Elegantly.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold gold-text mb-3">Company</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="about.html" class="hover:gold-text">About Us</a></li>
+          <li><a href="services.html" class="hover:gold-text">Services</a></li>
+          <li><a href="careers.html" class="hover:gold-text">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold gold-text mb-3">Support</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="faq.html" class="hover:gold-text">FAQs</a></li>
+          <li><a href="terms.html" class="hover:gold-text">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:gold-text">Privacy Policy</a></li>
+          <li><a href="shipping.html" class="hover:gold-text">Shipping Info</a></li>
+        </ul>
+      </div>
+      <div>
+        <a href="#contact"
+          class="gold-bg text-black px-4 py-2 rounded-lg font-semibold block text-center mb-4 hover:bg-black hover:text-white hover:border gold-border border transition">
+          Contact Us
+        </a>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-gray-600 text-sm border-t gold-border pt-6">
+      &copy; 2025 ZILARA. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    const products = [
+      {
+      id: 1,
+      name: "Zipless Maxi - Blackmercedes",
+      price: 45,
+      description: "Elegant and comfortable Zipless Maxi in Blackmercedes.",
+      colors: ["Black"],
+      images: [
+        "./images/blackmercedes/1 (1).jpg",
+        "./images/blackmercedes/1 (2).jpg",
+        "./images/blackmercedes/1 (3).jpg",
+        "./images/blackmercedes/1 (4).jpg",
+        "./images/blackmercedes/1 (5).jpg",
+        "./images/blackmercedes/1 (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+      ]
+      },
+      {
+      id: 2,
+      name: "Rayon Wrap Dress - Coral",
+      price: 39.99,
+      description: "Lightweight rayon wrap dress, perfect for warm days.",
+      colors: ["Black Red Polka"],
+     images: [
+          "./images/blackredpolka/2 (1).jpg",
+          "./images/blackredpolka/2 (2).jpg",
+          "./images/blackredpolka/2 (3).jpg",
+          "./images/blackredpolka/2 (4).jpg",
+          "./images/blackredpolka/2 (5).jpg",
+          "./images/blackredpolka/2 (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+        ]
+      },
+      {
+      id: 3,
+      name: "Khadi Cotton Tunic - Olive",
+      price: 34.5,
+      description: "Breathable khadi cotton tunic with a relaxed fit.",
+      colors: ["Blacky"],
+      images: [
+          "./images/blacky/s (1).jpg",
+          "./images/blacky/s (2).jpg",
+          "./images/blacky/s (3).jpg",
+          "./images/blacky/s (4).jpg",
+          "./images/blacky/s (5).jpg",
+          "./images/blacky/s (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+        ]
+      },
+      {
+      id: 4,
+      name: "Floral Maternity Dress - Blue Bloom",
+      price: 49.0,
+      description: "Flowy floral maternity dress with adjustable waist ties.",
+      colors: ["Blue"],
+      images: [
+          "./images/bluecrocodile/4 (1).jpg",
+          "./images/bluecrocodile/4 (2).jpg",
+          "./images/bluecrocodile/4 (3).jpg",
+          "./images/bluecrocodile/4 (4).jpg",
+          "./images/bluecrocodile/4 (5).jpg",
+          "./images/bluecrocodile/4 (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+        ]
+      },
+      {
+      id: 5,
+      name: "Everyday Slip Dress - Sand",
+      price: 29.99,
+      description: "Simple slip dress for layering or wearing solo.",
+      colors: ["bluewave"],
+      images: [
+          "./images/bluewaves/5 (1).jpg",
+          "./images/bluewaves/5 (2).jpg",
+          "./images/bluewaves/5 (3).jpg",
+          "./images/bluewaves/5 (4).jpg",
+          "./images/bluewaves/5 (5).jpg",
+          "./images/bluewaves/5 (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+        ]
+      },
+      {
+      id: 6,
+      name: "Everyday Slip Dress - Sand",
+      price: 29.99,
+      description: "Simple slip dress for layering or wearing solo.",
+      colors: ["peach"],
+      images: [
+          "./images/peachbutterfly/6 (1).jpg",
+          "./images/peachbutterfly/6 (2).jpg",
+          "./images/peachbutterfly/6 (3).jpg",
+          "./images/peachbutterfly/6 (4).jpg",
+          "./images/peachbutterfly/6 (5).jpg",
+          "./images/peachbutterfly/6 (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+        ]
+      },
+      {
+      id: 7,
+      name: "Everyday Slip Dress - Sand",
+      price: 29.99,
+      description: "Simple slip dress for layering or wearing solo.",
+      colors: ["Whitestar"],
+      images: [
+          "./images/whitestar/6 (1).jpg",
+          "./images/whitestar/6 (2).jpg",
+          "./images/whitestar/6 (3).jpg",
+          "./images/whitestar/6 (4).jpg",
+          "./images/whitestar/6 (5).jpg",
+          "./images/whitestar/6 (6).jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-CM.jpg",
+          "./images/peachbutterfly/SizeChart-Maxi-Inch.jpg"
+        ]
+      }
+    ];
+
+    // Inject small responsive CSS to ensure main image sits above a horizontally scrollable thumbnail strip
+    (function injectResponsiveStyles() {
+      const css = `
+      /* main image sizing and containment */
+      #mainImage { width:100%; max-height:520px; object-fit:contain; display:block; }
+
+      /* horizontal thumbnail strip with hidden scrollbar */
+      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+      #thumbnailContainer { display:flex; gap:0.5rem; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:0.5rem; }
+      #thumbnailContainer button { flex: 0 0 auto; border:1px solid transparent; padding:0; background:white; border-radius:8px; }
+      #thumbnailContainer button:hover { border-color: #111827; }
+      #thumbnailContainer img { width:68px; height:68px; object-fit:cover; display:block; border-radius:6px; }
+
+      /* larger thumbnails on wider screens */
+      @media (min-width:768px) {
+        #mainImage { max-height:640px; }
+        #thumbnailContainer img { width:96px; height:96px; }
+      }
+      `;
+      const s = document.createElement("style");
+      s.appendChild(document.createTextNode(css));
+      document.head.appendChild(s);
+    })();
+
+    // Ensure color select exists (script later populates it). If not present in DOM, create it below size select.
+    (function ensureColorSelect() {
+      if (!document.getElementById("color")) {
+      const sizeEl = document.getElementById("size");
+      const wrapper = document.createElement("div");
+      const label = document.createElement("label");
+      label.setAttribute("for", "color");
+      label.className = "block mb-2 text-gray-700";
+      label.innerText = "Select Color:";
+      const select = document.createElement("select");
+      select.id = "color";
+      select.className = "w-full p-3 rounded-lg bg-white border text-gray-900 mb-4";
+      wrapper.appendChild(label);
+      wrapper.appendChild(select);
+      // insert after size select if found, otherwise append near quantity input
+      if (sizeEl && sizeEl.parentNode) sizeEl.parentNode.insertBefore(wrapper, sizeEl.nextSibling);
+      else {
+        const qty = document.getElementById("quantity");
+        if (qty && qty.parentNode) qty.parentNode.insertBefore(wrapper, qty);
+        else document.body.appendChild(wrapper);
+      }
+      }
+    })();
+
+    // Ensure thumbnail container exists directly under the main image container (keeps main image above thumbnails)
+    (function ensureThumbnailContainerPlacement() {
+      const main = document.getElementById("mainImage");
+      if (!main) return;
+      let thumb = document.getElementById("thumbnailContainer");
+      // If thumbnail container is missing, create it right after the main image wrapper
+      if (!thumb) {
+      thumb = document.createElement("div");
+      thumb.id = "thumbnailContainer";
+      thumb.className = "flex gap-3 overflow-x-auto hide-scrollbar py-2 md:py-3 items-center bg-white rounded-lg p-2";
+      // try to insert after the nearest parent that holds the main image
+      const parent = main.closest("div");
+      if (parent && parent.parentNode) {
+        // insert after the main image wrapper so thumbnails appear below
+        parent.parentNode.insertBefore(thumb, parent.nextSibling);
+      } else {
+        document.body.appendChild(thumb);
+      }
+      }
+      // make sure it's scannable by the later thumbnail-creation code
+    })();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = parseInt(urlParams.get("id"), 10);
+    const product = products.find(p => p.id === productId) || products[0];
+
+    // Populate product info
+    document.getElementById("productName").innerText = product.name;
+    document.getElementById("productPrice").innerText = `$${product.price.toFixed(2)}`;
+    document.getElementById("productDescription").innerText = product.description;
+    document.getElementById("mainImage").src = product.images[0];
+
+    // Sizes
+    const sizeSelect = document.getElementById("size");
+    ["S", "M", "L", "XL", "XXL"].forEach(size => {
+      const opt = document.createElement("option");
+      opt.value = size;
+      opt.innerText = size;
+      sizeSelect.appendChild(opt);
+    });
+
+    // Colors
+    const colorSelect = document.getElementById("color");
+    product.colors.forEach(color => {
+      const opt = document.createElement("option");
+      opt.value = color;
+      opt.innerText = color;
+      colorSelect.appendChild(opt);
+    });
+
+    // Thumbnails (horizontal, scrollable, responsive)
+    const thumbContainer = document.getElementById("thumbnailContainer");
+    product.images.forEach((img, idx) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "flex-shrink-0 rounded overflow-hidden p-0 border hover:border-black transition";
+      button.style.background = "white";
+      button.onclick = () => {
+        document.getElementById("mainImage").src = img;
+      };
+
+      const thumb = document.createElement("img");
+      thumb.src = img;
+      thumb.alt = product.name + " thumb " + (idx + 1);
+      // responsive thumbnail sizes, keep aspect and prevent shrinking
+      thumb.className = "w-20 h-20 md:w-24 md:h-24 object-cover block";
+      button.appendChild(thumb);
+      thumbContainer.appendChild(button);
+    });
+
+    function addToCart() {
+      const size = document.getElementById("size").value;
+      const color = document.getElementById("color").value;
+      const quantity = parseInt(document.getElementById("quantity").value);
+      const existing = cart.find(item => item.id === product.id && item.size === size && item.color === color);
+      if (existing) existing.quantity += quantity;
+      else cart.push({ ...product, size, color, quantity });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert("Added to Cart!");
+    }
+
+    function addToWishlist() {
+      const size = document.getElementById("size").value;
+      const color = document.getElementById("color").value;
+      const existing = wishlist.find(item => item.id === product.id && item.size === size && item.color === color);
+      if (!existing) {
+        wishlist.push({ ...product, size, color });
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        alert("Added to Wishlist ❤️");
+      } else alert("Already in Wishlist!");
+    }
+
+    function updateCartCount() {
+      const total = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+      document.getElementById("cart-count").innerText = total;
+    }
+
+    updateCartCount();
+  </script>
+</body>
+</html>

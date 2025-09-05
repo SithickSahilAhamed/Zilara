@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZILARA - Elegant & Comfortable Wear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .gold-text {
+      color: #d4af37;
+    }
+
+    .gold-bg {
+      background-color: #d4af37;
+    }
+
+    .gold-border {
+      border-color: #d4af37;
+    }
+
+    .hover\:gold-text:hover {
+      color: #d4af37;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b gold-border sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
+      <a href="index.html">
+        <div class="flex items-center space-x-3">
+          <img src="./images/logo.png" alt="ZILARA Logo" class="h-10 md:h-12" />
+          <h1 class="text-xl md:text-2xl font-bold gold-text">ZILARA</h1>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex space-x-8 text-lg items-center">
+        <li><a href="product.html" class="hover:gold-text">Zipless Maxi</a></li>
+        <li><a href="rayon.html" class="hover:gold-text">Rayon</a></li>
+        <li><a href="cotton.html" class="hover:gold-text">Khadi Cotton</a></li>
+        <li><a href="wishlist.html" class="hover:gold-text">Wishlist</a></li>
+        <li><a href="contactus.html" class="hover:gold-text">Contact Us</a></li>
+      </ul>
+
+      <!-- Right side icons -->
+      <div class="flex items-center space-x-4">
+        <a href="cart.html" class="relative">
+          🛒
+          <span id="cart-count" class="absolute -top-2 -right-2 gold-bg text-black text-xs px-2 rounded-full">0</span>
+        </a>
+
+        <!-- Mobile: hamburger -->
+        <button id="mobileMenuBtn" aria-label="Open menu" class="md:hidden p-2 rounded-md hover:bg-gray-100">
+          <svg width="24" height="24" fill="currentColor" class="text-gray-800">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Side Navbar (right off-canvas) -->
+  <div id="sideMenu"
+    class="fixed inset-y-0 right-0 w-64 bg-white border-l gold-border transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+    <div class="flex justify-between items-center px-4 py-4 border-b gold-border">
+      <h2 class="text-xl font-bold gold-text">Quick Links</h2>
+      <button id="closeMenuBtn" class="p-2 hover:bg-gray-100 rounded">
+        ✖
+      </button>
+    </div>
+    <div class="px-4 py-6 space-y-4">
+      <a href="product.html" class="block py-2 px-2 rounded hover:bg-gray-50">Zipless Maxi</a>
+      <a href="rayon.html" class="block py-2 px-2 rounded hover:bg-gray-50">Rayon</a>
+      <a href="cotton.html" class="block py-2 px-2 rounded hover:bg-gray-50">Khadi Cotton</a>
+      <a href="wishlist.html" class="block py-2 px-2 rounded hover:bg-gray-50">Wishlist</a>
+      <a href="contactus.html" class="block py-2 px-2 rounded hover:bg-gray-50">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay"
+    class="fixed inset-0 bg-black bg-opacity-40 hidden transition-opacity duration-300 ease-in-out z-40"></div>
+
+  <script>
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const sideMenu = document.getElementById("sideMenu");
+    const closeMenuBtn = document.getElementById("closeMenuBtn");
+    const overlay = document.getElementById("overlay");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      sideMenu.classList.remove("translate-x-full");
+      overlay.classList.remove("hidden");
+    });
+
+    closeMenuBtn.addEventListener("click", () => {
+      sideMenu.classList.add("translate-x-full");
+      overlay.classList.add("hidden");
+    });
+
+    overlay.addEventListener("click", () => {
+      sideMenu.classList.add("translate-x-full");
+      overlay.classList.add("hidden");
+    });
+  </script>
+
+  <!-- Checkout Section -->
+  <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
+
+    <!-- Customer Info Form -->
+    <div>
+      <h2 class="text-3xl font-bold gold-text mb-6">Customer Details</h2>
+      <form id="checkout-form" class="space-y-6">
+        <div>
+          <label class="block mb-2">Full Name</label>
+          <input type="text" id="name" required class="w-full p-3 rounded-lg bg-gray-800 text-white">
+        </div>
+        <div>
+          <label class="block mb-2">Mobile Number</label>
+          <input type="tel" id="mobile" pattern="[0-9]{10}" required
+            class="w-full p-3 rounded-lg bg-gray-800 text-white">
+        </div>
+        <div>
+          <label class="block mb-2">Address</label>
+          <textarea id="address" required class="w-full p-3 rounded-lg bg-gray-800 text-white"></textarea>
+        </div>
+        <div>
+          <label class="block mb-2">Pincode</label>
+          <input type="text" id="pincode" pattern="[0-9]{6}" required
+            class="w-full p-3 rounded-lg bg-gray-800 text-white">
+        </div>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div>
+      <h2 class="text-3xl font-bold gold-text mb-6">Order Summary</h2>
+      <div id="order-summary" class="space-y-4 bg-gray-900 p-6 rounded-lg shadow-lg">
+        <!-- Items will be injected here -->
+      </div>
+      <p class="text-xl font-bold mt-6">Total: <span class="gold-text" id="total-price">$0</span></p>
+      <button onclick="placeOrder()"
+        class="mt-6 w-full gold-bg text-black px-6 py-3 rounded-lg font-semibold hover:bg-black hover:text-white hover:border gold-border border transition">Place
+        Order</button>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t gold-border py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Brand & Description -->
+      <div>
+        <h2 class="text-2xl font-bold gold-text mb-3">ZILARA</h2>
+        <p class="text-sm text-gray-700 leading-relaxed">
+          Elegant & Comfortable Wear for Every Mom-to-Be.<br>
+          Celebrate You, Elegantly.
+        </p>
+      </div>
+      <!-- Company Links -->
+      <div>
+        <h3 class="font-semibold gold-text mb-3">Company</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="about.html" class="hover:gold-text">About Us</a></li>
+          <li><a href="services.html" class="hover:gold-text">Services</a></li>
+          <li><a href="#contact" class="hover:gold-text">Contact</a></li>
+          <li><a href="careers.html" class="hover:gold-text">Careers</a></li>
+        </ul>
+      </div>
+      <!-- Support Links -->
+      <div>
+        <h3 class="font-semibold gold-text mb-3">Support</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="faq.html" class="hover:gold-text">FAQs</a></li>
+          <li><a href="terms.html" class="hover:gold-text">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:gold-text">Privacy Policy</a></li>
+          <li><a href="shipping.html" class="hover:gold-text">Shipping Info</a></li>
+        </ul>
+      </div>
+      <!-- Contact & Social -->
+      <div>
+        <a href="#contact"
+          class="gold-bg text-black px-4 py-2 rounded-lg font-semibold block text-center mb-4 hover:bg-black hover:text-white hover:border gold-border border transition">
+          Contact Us
+        </a>
+      </div>
+    </div>
+    <div class="mt-8 text-center text-gray-600 text-sm border-t gold-border pt-6">
+      &copy; 2025 ZILARA. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderOrderSummary() {
+      const container = document.getElementById("order-summary");
+      container.innerHTML = "";
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-gray-400">Your cart is empty.</p>`;
+        document.getElementById("total-price").innerText = "$0";
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        let itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        container.innerHTML += `
+          <div class="flex justify-between items-center border-b border-gray-700 pb-2">
+            <div>
+              <p class="font-semibold">${item.name}</p>
+              <p class="text-gray-400 text-sm">Size: ${item.size} | Color: ${item.color}</p>
+              <p class="text-gray-400 text-sm">Qty: ${item.quantity}</p>
+            </div>
+            <p class="gold-text font-bold">$${itemTotal}</p>
+          </div>
+        `;
+      });
+
+      document.getElementById("total-price").innerText = "$" + total;
+    }
+
+    function placeOrder() {
+      let name = document.getElementById("name").value;
+      let mobile = document.getElementById("mobile").value;
+      let address = document.getElementById("address").value;
+      let pincode = document.getElementById("pincode").value;
+
+      if (!name || !mobile || !address || !pincode) {
+        alert("Please fill all customer details.");
+        return;
+      }
+
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      // Build order message
+      let orderText = `🛍️ New Order from ZILARA\n\n👤 Name: ${name}\n📞 Mobile: ${mobile}\n🏠 Address: ${address}\n📮 Pincode: ${pincode}\n\n📦 Items:\n`;
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        let itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        orderText += `\n${index + 1}. ${item.name} | Size: ${item.size} | Color: ${item.color} | Qty: ${item.quantity} | $${itemTotal}`;
+      });
+
+      orderText += `\n\n💰 Total: $${total}\n📅 Date: ${new Date().toLocaleString()}`;
+
+      // Encode message for URL
+      let encodedMessage = encodeURIComponent(orderText);
+
+      // WhatsApp API link (with +91 country code)
+      let whatsappURL = `https://wa.me/918248589233?text=${encodedMessage}`;
+
+      // Save orders to localStorage
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      orders.push({
+        customer: { name, mobile, address, pincode },
+        items: cart,
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem("orders", JSON.stringify(orders));
+
+      // Clear cart
+      cart = [];
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // Redirect to WhatsApp
+      window.open(whatsappURL, "_blank");
+    }
+
+    function updateCartCount() {
+      let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById("cart-count").innerText = totalItems;
+    }
+
+    renderOrderSummary();
+    updateCartCount();
+  </script>
+
+</body>
+
+</html>
